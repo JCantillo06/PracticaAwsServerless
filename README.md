@@ -11,8 +11,8 @@ graph TD
     Client["Client (Web/Mobile)"] -->|HTTP Request| APIGateway["AWS API Gateway"]
     APIGateway -->|POST /tasks| LambdaCreate["AWS Lambda (Create Task)"]
     APIGateway -->|GET /tasks| LambdaList["AWS Lambda (List Tasks)"]
-    APIGateway -->|GET /tasks/{id}| LambdaGet["AWS Lambda (Get Task)"]
-    APIGateway -->|DELETE /tasks/{id}| LambdaDelete["AWS Lambda (Delete Task)"]
+    APIGateway -->|"GET /tasks/{id}"| LambdaGet["AWS Lambda (Get Task)"]
+    APIGateway -->|"DELETE /tasks/{id}"| LambdaDelete["AWS Lambda (Delete Task)"]
     
     LambdaCreate -->|write| DynamoDB[("Amazon DynamoDB Table")]
     LambdaList -->|scan| DynamoDB
